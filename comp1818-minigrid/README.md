@@ -45,11 +45,11 @@ TensorBoard logs and generated plots and tables are local outputs and are exclud
 
 ## Setup
 
-Use Python 3.13 and run commands from the repository root. These commands are for Windows PowerShell.
+Use Python 3.13 and run commands from this project folder (`comp1818-minigrid`). These commands are for Windows PowerShell.
 
 ```powershell
-git clone https://github.com/tbridger11/COMP1818_Project.git
-cd COMP1818_Project
+git clone https://github.com/tbridger11/uni-projects.git
+cd uni-projects\comp1818-minigrid
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
