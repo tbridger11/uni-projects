@@ -1,0 +1,146 @@
+# COMP1818 MiniGrid Generalisation Project
+
+This project compares PPO models trained on fixed and mixed grid sizes, including a simplified PLR-inspired size sampler, using the existing evaluation and plotting pipeline.
+
+| | |
+| :-- | :-- |
+| **Author** | Toby Michael Bridger |
+| **Email** | tb9509i@gre.ac.uk |
+| **Module** | COMP1818, Term 1 |
+| **Submitted** | 18th Nov 2026 |
+| **Result** | 72/100 |
+
+> The code, trained models and results are unchanged since submission. Only this README was tidied after marking. See the [last version before the deadline](https://github.com/tbridger11/COMP1818_Project/tree/808bcae3329e60278a9daabbb8734f6b42033490).
+
+## Contents
+
+- [Disclaimer](#disclaimer)
+- [Project layout](#project-layout)
+- [Setup](#setup)
+- [Training](#training)
+- [Evaluation](#evaluation)
+- [Plots and tables](#plots-and-tables)
+- [TensorBoard](#tensorboard)
+- [Acknowledgements](#acknowledgements)
+- [AI assistance](#ai-assistance)
+
+## Disclaimer
+
+Some of the results tables submitted in the report were modified from the outputs of the plotting scripts to improve formatting, clarity and readability, as well as to improve overall quality of results by calculating the mean performance across test sizes for each model for the 250k generalisation table. However, the values themselves remain consistent with the output of the evaluation and plotting scripts.
+
+## Project layout
+
+| Path | Contents |
+| :-- | :-- |
+| `src/environments` | Custom MiniGrid environments |
+| `src/training` | PPO training and Optuna tuning |
+| `src/evaluation` | Trained-model and random-baseline evaluation |
+| `src/plotting` | Plots and result tables |
+| `saved models` | Trained models |
+| `results` | Evaluation results, training metadata and Optuna output |
+
+The repository already contains all trained models and evaluation results. Training experiments do not need to be rerun to reproduce the reported figures and tables.
+
+TensorBoard logs and generated plots and tables are local outputs and are excluded from Git.
+
+## Setup
+
+Use Python 3.13 and run commands from the repository root. These commands are for Windows PowerShell.
+
+```powershell
+git clone https://github.com/tbridger11/COMP1818_Project.git
+cd COMP1818_Project
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Run every script as a module, as shown below, rather than running individual `.py` files directly. This ensures package imports and relative paths resolve correctly across different IDEs and environments.
+
+## Training
+
+Run the training scripts you need:
+
+| Command | What it trains |
+| :-- | :-- |
+| `python -m src.training.ppo_baseline` | Fixed-size baselines at 5x5, 10x10, 15x15 and 20x20 |
+| `python -m src.training.ppo_15x15_optuna` | Optuna-tuned fixed 15x15 PPO |
+| `python -m src.training.ppo_mixed` | Mixed-size PPO |
+| `python -m src.training.ppo_mixed_optuna` | Optuna-tuned mixed-size PPO |
+| `python -m src.training.ppo_plr` | PLR-inspired PPO |
+
+All of them are configured for the final 250k runs (`TIMESTEPS = 250_000`) with training seeds 42, 123 and 999. They save models under `saved models` and metadata under `results/training`. Model names update their timestep suffix from `TIMESTEPS` automatically.
+
+### Reproducing the other saved models
+
+Commented options in the scripts cover the other saved model groups:
+
+- **500k comparison models:** use the commented 500k options. In `ppo_baseline.py`, also switch `TRAIN_SIZES` to `[15]` to reproduce the 500k fixed 15x15 models.
+- **50k PLR validation models:** use the commented 50k configuration in `ppo_plr.py` (seeds 42 and 123).
+
+Two test models under `saved models/test` are not covered by these settings. That folder is excluded from Git.
+
+### Retuning
+
+```powershell
+python -m src.training.tune_mixed_ppo
+```
+
+This retunes mixed PPO. The 15x15 Optuna model uses the same tuned PPO parameters as the mixed Optuna trainer, so if tuning is rerun, update those values in both trainers and the PLR trainer.
+
+## Evaluation
+
+Evaluation uses training seeds 42, 123 and 999, test sizes 5, 10, 15, 20, 30 and 40, and 250 fixed evaluation seeds (1000-1249) per size.
+
+```powershell
+python -m src.evaluation.evaluate_ppo
+```
+
+`evaluate_ppo.py` evaluates one model group per run. In that file, enable the configuration matching the trained model and disable the active one. The active preset evaluates the 250k fixed-size Optuna model. Other presets, including PLR, are available in the file.
+
+Run the random baselines if needed:
+
+```powershell
+python -m src.evaluation.evaluate_random
+python -m src.evaluation.evaluate_random_nav_only
+```
+
+> [!IMPORTANT]
+> Results are added to the end of `results/evaluations/evaluation_results.csv`. Move or remove that file before a clean rerun to avoid duplicate rows.
+
+## Plots and tables
+
+Generate plots and tables from the evaluation CSV:
+
+```powershell
+python -m src.plotting.plot_results
+```
+
+Outputs are saved under `plots_all_models` and `tables_all_models`.
+
+- The 250k plots include PLR and the 15x15 Optuna model.
+- The 500k comparison chart is for previous 500k runs and includes the fixed-size PPO, Optuna-tuned fixed 15x15 PPO, mixed Optuna PPO and PLR-inspired PPO.
+- Each model needs evaluation results for all six test sizes.
+
+## TensorBoard
+
+```powershell
+tensorboard --logdir logs/tensorboard
+```
+
+Open http://localhost:6006 to view training logs. Logs are created when you run a training script.
+
+## Acknowledgements
+
+This project builds upon several open-source reinforcement learning projects:
+
+- [MiniGrid](https://github.com/Farama-Foundation/Minigrid)
+- [Gymnasium](https://github.com/Farama-Foundation/Gymnasium)
+- [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3)
+- [Optuna](https://github.com/optuna/optuna)
+
+The project uses these frameworks under their respective licences. Custom environments, training pipelines, evaluation procedures and experiments were developed as part of COMP1818 coursework.
+
+## AI assistance
+
+AI tools assisted with drafting and editing this README to ensure there would be no issues with running this locally. AI tools were also used to tidy this README after marking.
