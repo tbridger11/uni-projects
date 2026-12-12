@@ -1,8 +1,8 @@
-<p align="center">
-  <img src="images/banner.png" alt="University Projects by Toby Bridger, University of Greenwich" width="100%">
-</p>
-
 # University Projects
+
+**Toby Bridger** · University of Greenwich
+
+<img src="images/campus.jpg" alt="The University of Greenwich campus at the Old Royal Naval College, seen from the River Thames" width="100%">
 
 Coursework and projects from my studies at the University of Greenwich. Each project has its own folder, with a README covering setup and how to run it.
 
@@ -21,3 +21,5 @@ This is my own assessed work, shared as a portfolio. Please don't copy it or sub
 **Toby Bridger** · [tb9509i@gre.ac.uk](mailto:tb9509i@gre.ac.uk) · [GitHub](https://github.com/tbridger11)
 
 <sub>This is a personal student repository, not an official University of Greenwich publication.</sub>
+
+<sub>Photo: [Old Royal Naval College and Queen's House, Greenwich](https://commons.wikimedia.org/wiki/File:Old_Royal_Naval_College_and_Queen%27s_House,_Greenwich_-_2021-10-30.jpg) by [The wub](https://commons.wikimedia.org/wiki/User:The_wub), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized and cropped.</sub>
