@@ -17,10 +17,7 @@ Some of the coursework and projects from my studies at the University of Greenwi
 Can an AI agent trained on small grids cope with bigger ones it has never seen? The best ones still reached the goal about 6 times in 10 on 40x40 grids, at least twice the width of anything they trained on.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="comp1818-minigrid/images/success-by-size-dark.svg">
-    <img src="comp1818-minigrid/images/success-by-size-light.svg" alt="Line chart of success rate by grid size. On 40x40 grids, which no agent trained on: fixed 15x15 65%, mixed sizes tuned 61%, random navigation 47%, mixed sizes untuned 37%" width="100%">
-  </picture>
+  <img src="comp1818-minigrid/images/results-heatmap.svg" alt="Heatmap of success rates for eight trained agents and two random ones on grids from 5x5 to 40x40. Average across all sizes: mixed sizes tuned 86%, 10x10 only 82%, 15x15 only tuned 79%, 15x15 only 78%, mixed sizes PLR-inspired 76%, mixed sizes 75%, 5x5 only 74%, 20x20 only 44%, random navigation 60%, random action 34%" width="100%">
 </p>
 
 <p align="center"><a href="comp1818-minigrid#results">See all the results</a> · <a href="comp1818-minigrid/Toby_Bridger_COMP1818_Report.pdf">Read the report</a></p>
