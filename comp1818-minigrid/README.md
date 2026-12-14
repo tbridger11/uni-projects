@@ -11,7 +11,7 @@ This project compares PPO models trained on fixed and mixed grid sizes, includin
 | **Result** | 72/100 |
 | **Report** | [Read the report (PDF)](Toby_Bridger_COMP1818_Report.pdf) |
 
-> The code, trained models and results are unchanged since submission. Only this README was tidied after marking, and the report and charts were added. See the [last version before the deadline](https://github.com/tbridger11/uni-projects/tree/808bcae3329e60278a9daabbb8734f6b42033490).
+> The original scripts, trained models and results are unchanged since submission. After marking, I tidied this README and added the report, the charts and a [menu](#menu) (`src/cli.py`) that runs the original scripts. See the [last version before the deadline](https://github.com/tbridger11/uni-projects/tree/808bcae3329e60278a9daabbb8734f6b42033490).
 >
 > The report links to `COMP1818_Project`, where this project used to live. Everything from it is now in this folder.
 
@@ -21,6 +21,7 @@ This project compares PPO models trained on fixed and mixed grid sizes, includin
 - [Disclaimer](#disclaimer)
 - [Project layout](#project-layout)
 - [Setup](#setup)
+- [Menu](#menu)
 - [Training](#training)
 - [Evaluation](#evaluation)
 - [Plots and tables](#plots-and-tables)
@@ -87,6 +88,7 @@ Some of the results tables submitted in the report were modified from the output
 
 | Path | Contents |
 | :-- | :-- |
+| `src/cli.py` | Menu for running everything below |
 | `src/environments` | Custom MiniGrid environments |
 | `src/training` | PPO training and Optuna tuning |
 | `src/evaluation` | Trained-model and random-baseline evaluation |
@@ -113,6 +115,29 @@ python -m pip install -r requirements.txt
 ```
 
 Run every script as a module, as shown below, rather than running individual `.py` files directly. This ensures package imports and relative paths resolve correctly across different IDEs and environments.
+
+## Menu
+
+The easiest way to run anything is the menu. Pick a number, with no need to edit the scripts:
+
+```powershell
+python -m src.cli
+```
+
+Or go straight to what you want:
+
+| Command | What it does |
+| :-- | :-- |
+| `python -m src.cli list` | Lists all 11 model setups |
+| `python -m src.cli train mixed-250k` | Trains one setup |
+| `python -m src.cli evaluate mixed-250k` | Evaluates one setup |
+| `python -m src.cli random` | Evaluates the random agents |
+| `python -m src.cli tune` | Retunes the mixed agent with Optuna |
+| `python -m src.cli plot` | Makes the plots and tables |
+
+It asks before overwriting saved models or tuning results, or adding duplicate results. Add `--yes` to skip those questions.
+
+The sections below explain how to run the original scripts directly, which still works.
 
 ## Training
 
@@ -200,4 +225,4 @@ The project uses these frameworks under their respective licences. Custom enviro
 
 ## AI assistance
 
-AI tools assisted with drafting and editing this README to ensure there would be no issues with running this locally. AI tools were also used to tidy this README after marking.
+AI tools assisted with drafting and editing this README to ensure there would be no issues with running this locally. AI tools were also used after marking, to tidy this README and add the menu.
