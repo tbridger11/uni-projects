@@ -11,12 +11,13 @@ This project compares PPO models trained on fixed and mixed grid sizes, includin
 | **Result** | 72/100 |
 | **Report** | [Read the report (PDF)](Toby_Bridger_COMP1818_Report.pdf) |
 
-> The code, trained models and results are unchanged since submission. Only this README was tidied after marking, and the report was added. See the [last version before the deadline](https://github.com/tbridger11/uni-projects/tree/808bcae3329e60278a9daabbb8734f6b42033490).
+> The code, trained models and results are unchanged since submission. Only this README was tidied after marking, and the report and charts were added. See the [last version before the deadline](https://github.com/tbridger11/uni-projects/tree/808bcae3329e60278a9daabbb8734f6b42033490).
 >
 > The report links to `COMP1818_Project`, where this project used to live. Everything from it is now in this folder.
 
 ## Contents
 
+- [Results](#results)
 - [Disclaimer](#disclaimer)
 - [Project layout](#project-layout)
 - [Setup](#setup)
@@ -26,6 +27,57 @@ This project compares PPO models trained on fixed and mixed grid sizes, includin
 - [TensorBoard](#tensorboard)
 - [Acknowledgements](#acknowledgements)
 - [AI assistance](#ai-assistance)
+
+## Results
+
+**Training on a mix of sizes only paid off once the agent was tuned.** Tuned with Optuna, it had the best average of any agent, at 86%. Agents trained only on 15x15 grids did best on the two sizes no agent had trained on.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/success-by-size-dark.svg">
+    <img src="images/success-by-size-light.svg" alt="Line chart of success rate by grid size. On 40x40 grids, which no agent trained on: fixed 15x15 65%, mixed sizes tuned 61%, random navigation 47%, mixed sizes untuned 37%" width="100%">
+  </picture>
+</p>
+
+### Every agent after 250,000 steps
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/minigrid-table-dark.png">
+    <img src="images/minigrid-table-light.png" alt="Results table: success rate for eight trained agents and two random ones on grids from 5x5 to 40x40. Average across all sizes: mixed sizes, Optuna-tuned 86.1%, fixed 10x10 82.4%, fixed 15x15 Optuna-tuned 79.0%, fixed 15x15 78.4%, mixed sizes PLR-inspired 75.6%, mixed sizes 74.8%, fixed 5x5 74.0%, fixed 20x20 44.5%, random navigation 60.3%, random action 34.4%" width="100%">
+  </picture>
+</p>
+
+<p align="center"><sub>Success rate (%), as mean ± standard deviation over three training seeds, with 250 test episodes per seed and size. Best in each column in bold.</sub></p>
+
+- **Bigger wasn't better.** Training only on 20x20 grids gave the worst average of any trained agent, and the three runs varied widely
+- **Tuning helped the mixed agent most.** Its average on the unseen sizes rose from 47% to 67%. The same settings made the fixed 15x15 agent worse there
+- **The PLR-inspired agent didn't help at this budget.** It scored about the same as plain mixed training on the unseen sizes
+
+### Twice the training
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/training-budget-dark.svg">
+    <img src="images/training-budget-light.svg" alt="Average success rate on 30x30 and 40x40 grids after 250,000 and 500,000 steps: PLR-inspired 45% to 64%, fixed 15x15 tuned 63% to 72%, fixed 15x15 70% to 72%, mixed sizes tuned 67% to 66%" width="100%">
+  </picture>
+</p>
+
+<details>
+<summary><b>Full results after 500,000 steps</b></summary>
+
+| Trained on | 5x5 | 10x10 | 15x15 | 20x20 | 30x30 | 40x40 | Average |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Fixed 15x15, Optuna-tuned | 95.9&nbsp;±&nbsp;7.2 | 91.9&nbsp;±&nbsp;2.2 | **97.7&nbsp;±&nbsp;3.9** | **94.9&nbsp;±&nbsp;3.6** | 77.5&nbsp;±&nbsp;3.0 | 65.6&nbsp;±&nbsp;1.8 | **87.2** |
+| Fixed 15x15 | 95.9&nbsp;±&nbsp;7.2 | 90.7&nbsp;±&nbsp;8.1 | 97.3&nbsp;±&nbsp;3.6 | 94.7&nbsp;±&nbsp;3.4 | **77.9&nbsp;±&nbsp;0.8** | **65.9&nbsp;±&nbsp;0.6** | 87.0 |
+| Mixed sizes, Optuna-tuned | **100.0&nbsp;±&nbsp;0.0** | **94.9&nbsp;±&nbsp;2.2** | 88.3&nbsp;±&nbsp;5.6 | 85.1&nbsp;±&nbsp;7.5 | 71.2&nbsp;±&nbsp;5.2 | 60.1&nbsp;±&nbsp;5.0 | 83.3 |
+| Mixed sizes, PLR-inspired | **100.0&nbsp;±&nbsp;0.0** | 90.8&nbsp;±&nbsp;11.1 | 90.1&nbsp;±&nbsp;14.1 | 84.9&nbsp;±&nbsp;16.6 | 70.7&nbsp;±&nbsp;11.7 | 56.8&nbsp;±&nbsp;13.9 | 82.2 |
+
+Only these four setups were trained for 500,000 steps.
+
+</details>
+
+<sub>Charts and tables are redrawn from the report using `results/evaluations/evaluation_results.csv`. Averages use unrounded values, so two of them differ from the report by 0.1. The [report](Toby_Bridger_COMP1818_Report.pdf) has the full method and discussion.</sub>
 
 ## Disclaimer
 
@@ -41,6 +93,7 @@ Some of the results tables submitted in the report were modified from the output
 | `src/plotting` | Plots and result tables |
 | `saved models` | Trained models |
 | `results` | Evaluation results, training metadata and Optuna output |
+| `images` | Charts and tables shown in this README |
 | `Toby_Bridger_COMP1818_Report.pdf` | The submitted report |
 
 The repository already contains all trained models and evaluation results. Training experiments do not need to be rerun to reproduce the reported figures and tables.

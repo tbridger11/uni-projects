@@ -12,6 +12,19 @@ Some of the coursework and projects from my studies at the University of Greenwi
 | :-- | :-- | :-- | :-- | :-- |
 | [MiniGrid Generalisation](comp1818-minigrid) ([report](comp1818-minigrid/Toby_Bridger_COMP1818_Report.pdf)) | COMP1818 | Compares PPO agents trained on fixed and mixed grid sizes, including a simplified PLR-inspired size sampler | Python, Stable-Baselines3, MiniGrid, Optuna | 72/100 |
 
+### MiniGrid Generalisation
+
+Can an AI agent trained on small grids cope with bigger ones it has never seen? The best ones still reached the goal about 6 times in 10 on 40x40 grids, at least twice the width of anything they trained on.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="comp1818-minigrid/images/success-by-size-dark.svg">
+    <img src="comp1818-minigrid/images/success-by-size-light.svg" alt="Line chart of success rate by grid size. On 40x40 grids, which no agent trained on: fixed 15x15 65%, mixed sizes tuned 61%, random navigation 47%, mixed sizes untuned 37%" width="100%">
+  </picture>
+</p>
+
+<p align="center"><a href="comp1818-minigrid#results">See all the results</a> · <a href="comp1818-minigrid/Toby_Bridger_COMP1818_Report.pdf">Read the report</a></p>
+
 ## Academic integrity
 
 This is my own assessed work, shared as a portfolio. Please don't copy it or submit any part of it as your own.
