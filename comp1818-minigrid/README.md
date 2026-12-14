@@ -5,7 +5,7 @@ This project compares PPO models trained on fixed and mixed grid sizes, includin
 | | |
 | :-- | :-- |
 | **Author** | Toby Michael Bridger |
-| **Email** | tb9509i@gre.ac.uk |
+| **Email** | tbridger11ongithub@gmail.com |
 | **Module** | COMP1818, Term 1 |
 | **Submitted** | 18th Nov 2026 |
 | **Result** | 72/100 |

@@ -28,7 +28,7 @@ This is my own assessed work, shared as a portfolio. Please don't copy it or sub
 
 ## Contact
 
-**Toby Bridger** · [tb9509i@gre.ac.uk](mailto:tb9509i@gre.ac.uk) · [GitHub](https://github.com/tbridger11)
+**Toby Bridger** · [tbridger11ongithub@gmail.com](mailto:tbridger11ongithub@gmail.com) · [GitHub](https://github.com/tbridger11)
 
 <sub>This is a personal student repository, not an official University of Greenwich publication.</sub>
 
