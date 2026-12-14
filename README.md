@@ -4,7 +4,7 @@
 
 <img src="images/campus.jpg" alt="Toby Bridger, Final-Year Computer Science Student: Cyber Security, Security Operations and Python. Text over a photo of the University of Greenwich campus, seen from the River Thames" width="100%">
 
-Coursework and projects from my studies at the University of Greenwich. Each project has its own folder, with a README covering setup and how to run it.
+Some of the coursework and projects from my studies at the University of Greenwich. Each project has its own folder, with a README covering setup and how to run it.
 
 ## Projects
 
