@@ -9,8 +9,11 @@ This project compares PPO models trained on fixed and mixed grid sizes, includin
 | **Module** | COMP1818, Term 1 |
 | **Submitted** | 18th Nov 2026 |
 | **Result** | 72/100 |
+| **Report** | [Read the report (PDF)](Toby_Bridger_COMP1818_Report.pdf) |
 
-> The code, trained models and results are unchanged since submission. Only this README was tidied after marking. See the [last version before the deadline](https://github.com/tbridger11/COMP1818_Project/tree/808bcae3329e60278a9daabbb8734f6b42033490).
+> The code, trained models and results are unchanged since submission. Only this README was tidied after marking, and the report was added. See the [last version before the deadline](https://github.com/tbridger11/uni-projects/tree/808bcae3329e60278a9daabbb8734f6b42033490).
+>
+> The report links to `COMP1818_Project`, where this project used to live. Everything from it is now in this folder.
 
 ## Contents
 
@@ -38,6 +41,7 @@ Some of the results tables submitted in the report were modified from the output
 | `src/plotting` | Plots and result tables |
 | `saved models` | Trained models |
 | `results` | Evaluation results, training metadata and Optuna output |
+| `Toby_Bridger_COMP1818_Report.pdf` | The submitted report |
 
 The repository already contains all trained models and evaluation results. Training experiments do not need to be rerun to reproduce the reported figures and tables.
 

@@ -10,7 +10,7 @@ Coursework and projects from my studies at the University of Greenwich. Each pro
 
 | Project | Module | Summary | Built with | Result |
 | :-- | :-- | :-- | :-- | :-- |
-| [MiniGrid Generalisation](comp1818-minigrid) | COMP1818 | Compares PPO agents trained on fixed and mixed grid sizes, including a simplified PLR-inspired size sampler | Python, Stable-Baselines3, MiniGrid, Optuna | 72/100 |
+| [MiniGrid Generalisation](comp1818-minigrid) ([report](comp1818-minigrid/Toby_Bridger_COMP1818_Report.pdf)) | COMP1818 | Compares PPO agents trained on fixed and mixed grid sizes, including a simplified PLR-inspired size sampler | Python, Stable-Baselines3, MiniGrid, Optuna | 72/100 |
 
 ## Academic integrity
 
